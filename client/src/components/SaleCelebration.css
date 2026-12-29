@@ -1,0 +1,152 @@
+.sale-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sale-flash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 92, 8, 0.34), transparent 46%),
+    linear-gradient(180deg, rgba(8, 4, 10, 0.9), rgba(12, 5, 8, 0.55) 42%, rgba(28, 6, 0, 0.22) 72%, rgba(18, 3, 0, 0.08));
+  animation: saleFlash 3.8s ease forwards;
+}
+
+.sale-fire-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sale-copy {
+  position: absolute;
+  left: 50%;
+  top: 6vh;
+  z-index: 2;
+  width: min(760px, 90vw);
+  padding: 0 20px;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff;
+  text-shadow:
+    0 2px 0 rgba(40, 6, 0, 0.55),
+    0 0 22px rgba(255, 140, 30, 0.45),
+    0 12px 28px rgba(0, 0, 0, 0.55);
+  animation: saleCopyIn 3.8s cubic-bezier(0.16, 0.84, 0.24, 1) forwards;
+}
+
+.sale-kicker {
+  margin: 0 0 8px;
+  color: #fff4d2;
+  font-size: clamp(0.78rem, 1.4vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sale-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.sale-team,
+.sale-member {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.sale-team {
+  color: #ffe7c2;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+}
+
+.sale-member {
+  color: #fff;
+  font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+}
+
+.sale-delta {
+  margin: 12px 0 0;
+  color: #ffe08a;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.sale-celebration.is-preview .sale-flash,
+.sale-celebration.is-preview .sale-copy {
+  animation-delay: -0.9s;
+  animation-play-state: paused;
+}
+
+.faction-card.is-sale-hit {
+  animation: cardHit 1.1s ease;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 18px 40px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+@keyframes saleCopyIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-16px);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px);
+  }
+}
+
+@keyframes saleFlash {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes cardHit {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 720px) {
+  .sale-copy {
+    top: 4vh;
+  }
+
+  .sale-copy h2 {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sale-flash,
+  .sale-copy,
+  .faction-card.is-sale-hit {
+    animation: none;
+  }
+
+  .sale-flash,
+  .sale-copy {
+    opacity: 1;
+  }
+}
