@@ -84,6 +84,17 @@ app.get("/api/leaderboard", async (_req, res) => {
 });
 
 const clientDist = path.join(__dirname, "..", "client", "dist");
+app.get("/", (_req, res, next) => {
+  res.sendFile(path.join(clientDist, "index.html"), (err) => {
+    if (!err) return;
+    res.json({
+      ok: true,
+      service: "live-stats-api",
+      health: "/api/health",
+      leaderboard: "/api/leaderboard",
+    });
+  });
+});
 app.use(express.static(clientDist));
 app.get("*", (req, res, next) => {
   if (req.path.startsWith("/api")) return next();
