@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { AvatarIcon, FactionIcon, LeadIcon } from "./Icons";
 
 function Stat({ value, active, delta }) {
@@ -28,7 +29,6 @@ function MemberRow({ member, flash, isLead }) {
           </em>
         ) : null}
       </span>
-      <Stat value={member.xfers} active={flash?.xfers} delta={flash?.xfersDelta} />
       <Stat value={member.sales} active={flash?.sales} delta={flash?.salesDelta} />
     </div>
   );
@@ -84,7 +84,6 @@ function StatHead() {
     <div className="stat-head">
       <span className="stat-head-spacer" aria-hidden="true" />
       <span className="stat-head-spacer" aria-hidden="true" />
-      <span>XFERS</span>
       <span>SALES</span>
     </div>
   );
@@ -108,6 +107,44 @@ function LeadGroup({ group, flashes, showHead }) {
         );
       })}
     </div>
+  );
+}
+
+function teamSalesTotal(groups) {
+  const seen = new Set();
+  return groups.reduce((total, group) => {
+    return (
+      total +
+      group.members.reduce((groupTotal, member) => {
+        if (seen.has(member.id)) return groupTotal;
+        seen.add(member.id);
+        return groupTotal + (Number(member.sales) || 0);
+      }, 0)
+    );
+  }, 0);
+}
+
+function FactionSales({ teams }) {
+  const totalSales = teams.reduce(
+    (total, team) => total + teamSalesTotal(getTeamGroups(team)),
+    0
+  );
+  const previousSales = useRef(totalSales);
+  const [salesUpdated, setSalesUpdated] = useState(false);
+
+  useEffect(() => {
+    if (previousSales.current === totalSales) return undefined;
+    previousSales.current = totalSales;
+    setSalesUpdated(true);
+    const timer = window.setTimeout(() => setSalesUpdated(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, [totalSales]);
+
+  return (
+    <span className={`team-sales ${salesUpdated ? "is-updated" : ""}`}>
+      <small>Total Sales</small>
+      <strong>{totalSales}</strong>
+    </span>
   );
 }
 
@@ -159,6 +196,7 @@ export default function FactionCard({ faction, flashes, saleHit }) {
           <FactionIcon theme={faction.theme} />
         </span>
         <h2>{faction.name}</h2>
+        <FactionSales teams={faction.teams} />
       </header>
 
       <div className="faction-body">

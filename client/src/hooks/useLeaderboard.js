@@ -40,13 +40,10 @@ function diffStats(previous, next) {
   Object.keys(next).forEach((id) => {
     const before = previous[id];
     if (!before) return;
-    const xfersChanged = before.xfers !== next[id].xfers;
     const salesChanged = before.sales !== next[id].sales;
-    if (xfersChanged || salesChanged) {
+    if (salesChanged) {
       flashes[id] = {
-        xfers: xfersChanged,
-        sales: salesChanged,
-        xfersDelta: next[id].xfers - before.xfers,
+        sales: true,
         salesDelta: next[id].sales - before.sales,
       };
     }
@@ -152,13 +149,19 @@ export function useLeaderboard() {
       }
     }
 
+    const onVisible = () => {
+      if (!document.hidden) load();
+    };
+
     load();
     const interval = window.setInterval(load, POLL_MS);
+    document.addEventListener("visibilitychange", onVisible);
 
     return () => {
       cancelled = true;
       window.clearInterval(interval);
       window.clearTimeout(flashTimer.current);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 

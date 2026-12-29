@@ -8,6 +8,7 @@ import SaleCelebration from "./components/SaleCelebration";
 import { useDisplayMode } from "./hooks/useDisplayMode";
 import { useFitColumns } from "./hooks/useFitColumns";
 import { useLeaderboard } from "./hooks/useLeaderboard";
+import { useTabVisibility } from "./hooks/useTabVisibility";
 import {
   PAIR_ENTER_MS,
   PAIR_EXIT_MS,
@@ -29,6 +30,7 @@ export default function App() {
     zoomOut,
     resetZoom,
   } = useDisplayMode();
+  useTabVisibility();
   const viewportRef = useRef(null);
   const gridRef = useRef(null);
   const pairs = chunkPairs(board.factions);
@@ -130,7 +132,7 @@ export default function App() {
               isCompact
                 ? undefined
                 : {
-                    transform: `scale(${columnScale})`,
+                    transform: `translate3d(0, 0, 0) scale(${columnScale})`,
                   }
             }
           >
