@@ -34,7 +34,7 @@ export function useDisplayMode() {
           await Promise.race([
             root.requestFullscreen(),
             new Promise((_, reject) => {
-              window.setTimeout(() => reject(new Error("fullscreen-timeout")), 500);
+              window.setTimeout(() => reject(new Error("fullscreen-timeout")), 2500);
             }),
           ]);
         } else if (root.webkitRequestFullscreen) {

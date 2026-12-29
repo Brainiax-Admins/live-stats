@@ -124,27 +124,80 @@ function teamSalesTotal(groups) {
   }, 0);
 }
 
-function FactionSales({ teams }) {
-  const totalSales = teams.reduce(
-    (total, team) => total + teamSalesTotal(getTeamGroups(team)),
-    0
-  );
-  const previousSales = useRef(totalSales);
+function splitSalesLabel(leadName, teamTitle) {
+  const parts = String(leadName || teamTitle || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!parts.length) return "Total Sales";
+  const shortName =
+    parts.length >= 3 && /^e$/i.test(parts[1]) ? parts[parts.length - 1] : parts[0];
+  return `Team ${shortName}`;
+}
+
+function getSalesUnits(teams) {
+  const units = teams.flatMap((team) => {
+    const groups = getTeamGroups(team);
+    if (groups.length > 1) {
+      return groups.map((group) => ({
+        id: group.id,
+        name: splitSalesLabel(group.leadName, team.title),
+        total: teamSalesTotal([group]),
+      }));
+    }
+
+    return [
+      {
+        id: team.id,
+        name: team.title,
+        total: teamSalesTotal(groups),
+      },
+    ];
+  });
+
+  if (units.length > 1) return units;
+
+  return [
+    {
+      id: "faction-total",
+      name: "Total Sales",
+      total: units[0]?.total || 0,
+    },
+  ];
+}
+
+function SalesBadge({ name, total }) {
+  const previousSales = useRef(total);
   const [salesUpdated, setSalesUpdated] = useState(false);
 
   useEffect(() => {
-    if (previousSales.current === totalSales) return undefined;
-    previousSales.current = totalSales;
+    if (previousSales.current === total) return undefined;
+    previousSales.current = total;
     setSalesUpdated(true);
     const timer = window.setTimeout(() => setSalesUpdated(false), 1800);
     return () => window.clearTimeout(timer);
-  }, [totalSales]);
+  }, [total]);
 
   return (
-    <span className={`team-sales ${salesUpdated ? "is-updated" : ""}`}>
-      <small>Total Sales</small>
-      <strong>{totalSales}</strong>
+    <span
+      className={`team-sales ${salesUpdated ? "is-updated" : ""}`}
+      title={`${name} total sales`}
+    >
+      <small>{name === "Total Sales" ? "Total Sales" : name}</small>
+      <strong>{total}</strong>
     </span>
+  );
+}
+
+function FactionSales({ teams }) {
+  const units = getSalesUnits(teams);
+
+  return (
+    <div className={`faction-sales ${units.length > 1 ? "is-split" : ""}`}>
+      {units.map((unit) => (
+        <SalesBadge key={unit.id} name={unit.name} total={unit.total} />
+      ))}
+    </div>
   );
 }
 

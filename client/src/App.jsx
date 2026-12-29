@@ -132,7 +132,7 @@ export default function App() {
               isCompact
                 ? undefined
                 : {
-                    transform: `translate3d(0, 0, 0) scale(${columnScale})`,
+                    transform: `scale(${columnScale})`,
                   }
             }
           >
