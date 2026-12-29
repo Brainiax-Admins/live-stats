@@ -19,7 +19,7 @@ import {
 } from "./hooks/usePairRotation";
 
 export default function App() {
-  const { board, status, flashes, saleEvents, consumeSaleEvent, pollMs } =
+  const { board, status, flashes, saleEvents, consumeSaleEvent } =
     useLeaderboard();
   const {
     isFullscreen,
@@ -107,7 +107,6 @@ export default function App() {
 
       <Header
         status={status}
-        pollMs={pollMs}
         isFullscreen={isFullscreen}
         zoom={zoom}
         onToggleFullscreen={toggleFullscreen}

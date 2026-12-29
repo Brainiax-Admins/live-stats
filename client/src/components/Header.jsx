@@ -3,7 +3,6 @@ import { LightningLeft, LightningRight } from "./Icons";
 
 export default function Header({
   status,
-  pollMs,
   isFullscreen,
   zoom,
   onToggleFullscreen,
@@ -11,8 +10,7 @@ export default function Header({
   onZoomOut,
   onResetZoom,
 }) {
-  const liveLabel =
-    status.source === "sheets" ? "Live from Google Sheets" : "Demo data";
+  const isLive = status.source === "sheets";
 
   return (
     <header className="board-header">
@@ -48,10 +46,12 @@ export default function Header({
       </div>
 
       <div className="header-tools">
-        <div className={`live-chip ${status.source === "sheets" ? "is-live" : ""}`}>
+        <div
+          className={`live-chip ${isLive ? "is-live" : ""}`}
+          title={isLive ? "Connected" : "Not connected"}
+          aria-label={isLive ? "Connected" : "Not connected"}
+        >
           <span className="live-dot" />
-          <span>{liveLabel}</span>
-          <span className="live-meta">sync {Math.round(pollMs / 1000)}s</span>
         </div>
         <DisplayControls
           isFullscreen={isFullscreen}

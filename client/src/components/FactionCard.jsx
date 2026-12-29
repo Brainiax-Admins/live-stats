@@ -130,9 +130,10 @@ function splitSalesLabel(leadName, teamTitle) {
     .split(/\s+/)
     .filter(Boolean);
   if (!parts.length) return "Total Sales";
-  const shortName =
-    parts.length >= 3 && /^e$/i.test(parts[1]) ? parts[parts.length - 1] : parts[0];
-  return `Team ${shortName}`;
+  if (/^zil$/i.test(parts[0]) && parts.some((part) => /^e$/i.test(part))) {
+    return "Team Zile";
+  }
+  return `Team ${parts[0]}`;
 }
 
 function getSalesUnits(teams) {
