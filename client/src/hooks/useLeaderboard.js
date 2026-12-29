@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { apiUrl } from "../api";
 import { fallbackLeaderboard } from "../data/fallback";
 
 const POLL_MS = 5000;
@@ -102,7 +103,7 @@ export function useLeaderboard() {
 
     async function load() {
       try {
-        const response = await fetch("/api/leaderboard");
+        const response = await fetch(apiUrl("/api/leaderboard"));
         const payload = await response.json();
         const nextBoard = payload?.factions ? payload : payload?.fallback;
 

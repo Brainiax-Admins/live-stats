@@ -9,7 +9,10 @@ import { fetchLeaderboardFromSheets, isSheetsConfigured } from "./lib/sheets.js"
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT) || 5050;
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5175";
+const CLIENT_ORIGINS = String(process.env.CLIENT_ORIGIN || "http://localhost:5175")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
 
 const CACHE_MS = 4000;
 let cache = {
@@ -20,12 +23,13 @@ let cache = {
 app.use(
   cors({
     origin: [
-      CLIENT_ORIGIN,
+      ...CLIENT_ORIGINS,
       "http://localhost:5173",
       "http://localhost:5174",
       "http://localhost:5175",
       "http://127.0.0.1:5173",
       "http://127.0.0.1:5175",
+      "https://live-stats-omega.vercel.app",
     ],
   })
 );
